@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Navbar from "./components/navbar";
 import HeroSection from "./components/heroSection";
 import AboutSection from "./components/aboutSection";
@@ -20,6 +20,27 @@ export default function App() {
   const [activeTrackId, setActiveTrackId] = useState(REPERTOIRES[0].id);
   const [isPlaying, setIsPlaying] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+    if (window.location.hash) {
+      window.history.replaceState(
+        null,
+        "",
+        window.location.pathname + window.location.search,
+      );
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+
+    const handleLoad = () => {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    };
+
+    window.addEventListener("load", handleLoad);
+    return () => window.removeEventListener("load", handleLoad);
+  }, []);
 
   const activeTrack =
     REPERTOIRES.find((item) => item.id === activeTrackId) || REPERTOIRES[0];
