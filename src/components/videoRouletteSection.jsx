@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight, Film, Play, Sparkles } from "lucide-react";
 export default function VideoRouletteSection({ items = [] }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const trackRef = useRef(null);
+  const isInitialMount = useRef(true);
 
   const safeItems = Array.isArray(items) ? items : [];
   const currentVideo = safeItems[activeIndex] || null;
@@ -15,6 +16,11 @@ export default function VideoRouletteSection({ items = [] }) {
   }, [safeItems.length, activeIndex]);
 
   useEffect(() => {
+    if (isInitialMount.current) {
+      isInitialMount.current = false;
+      return;
+    }
+
     const container = trackRef.current;
     const activeCard = container?.children?.[activeIndex];
     if (container && activeCard) {
